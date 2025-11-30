@@ -1,34 +1,151 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
-    <link rel="stylesheet" href="..\static\style.css">
-</head>
-<body>
-    <div class="login-container">
-        <h2>Aplikasi Warehouse</h2>
-        <form method="POST">
-            {% with messages = get_flashed_messages(with_categories=true) %}
-                {% if messages %}
-                    {% for category, message in messages %}
-                        <div class="alert alert-{{category}}">
-                            {{ message }}
-                        </div>
-                    {% endfor %}
-                {% endif %}
-            {% endwith %}
-            <div class="form-group">
-                <label for="username">Username: </label>
-                <input type="text" name="username" id="username" required>
-            </div>
-            <div class="form-group">
-                <label for="password">Password: </label>
-                <input type="password" name="password" id="password" required>
-            </div>
-            <button type="submit">Login</button>
-        </form>
-    </div>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      rel="stylesheet"
+      href="//cdn.webix.com/edge/webix.css"
+      type="text/css"
+    />
+    <script src="//cdn.webix.com/edge/webix.js" type="text/javascript"></script>
+  </head>
+  <body>
+    <br /><br />
+    <br /><br />
+    <h1 style="color: rgb(61, 58, 59); text-align: center; padding-top: 100px">
+      Login
+    </h1>
+    <script>
+      webix.ui({
+        rows: [
+          {},
+          {
+            cols: [
+              {},
+              {
+                view: "form",
+                id: "form",
+                css: "webix_dark",
+                elements: [
+                  {
+                    id: "username",
+                    view: "text",
+                    label: "Username",
+                    name: "username",
+                    width: 400,
+                    padding: { top: 100 },
+                  },
+                  {
+                    id: "id_karyawan",
+                    view: "text",
+                    label: "ID Karyawan",
+                    name: "id_karyawan",
+                    width: 400,
+                    padding: { top: 100 },
+                  },
+                  {
+                    id: "password",
+                    view: "text",
+                    label: "Password",
+                    name: "password",
+                    type: "password",
+                    width: 400,
+                  },
+                  {
+                    id: "role",
+                    view: "radio",
+                    label: "Role",
+                    name: "role",
+                    width: 400,
+                    padding: { top: 100 },
+                    value: 1,
+                    options: [
+                      { id: 1, value: "admin" },
+                      { id: 2, value: "user" },
+                    ],
+                  },
+                  {
+                    view: "button",
+                    value: "Login",
+                    width: 400,
+                    padding: { top: 100 },
+                    click: function () {
+                      const id_karyawan = $$("id_karyawan").getValue();
+                      const username = $$("username").getValue();
+                      const password = $$("password").getValue();
+                      const role = $$("role").getValue();
+                      console.log("ID Karyawan:", id_karyawan);
+                      console.log("Username:", username);
+                      console.log("Password:", password);
+                      console.log("Role:", role);
+
+                      webix
+                        .ajax()
+                        .headers({ "Content-Type": "application/json" })
+                        .post(
+                          "http://127.0.0.1:5000/api/login",
+                          JSON.stringify({
+                            id_karyawan: id_karyawan,
+                            username: username,
+                            password: password,
+                            role: role,
+                          }),
+                          function (text, data) {
+                            console.log("Data berhasil masuk ke post");
+                            location.reload();
+                          }
+                        );
+
+                      // Refresh the page after successful login API call
+                    },
+                  },
+                  {
+                    view: "button",
+                    value: "Register",
+                    width: 400,
+                    padding: { top: 100 },
+                    click: function () {
+                      window.location.href = "/register";
+                    },
+                  },
+                ],
+              },
+              {},
+            ],
+          },
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+        ],
+      });
+    </script>
+  </body>
 </html>

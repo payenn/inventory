@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+      rel="stylesheet"
+      href="//cdn.webix.com/edge/webix.css"
+      type="text/css"
+    />
+    <script src="//cdn.webix.com/edge/webix.js" type="text/javascript"></script>
+    <title>ini transaksi</title>
+</head>
+<body>
+    <script>
+        webix.ui({
+            rows: [
+            {
+              view: "toolbar",
+              css: "webix_dark",
+              paddingX: 17,
+              elements: [
+                { view: "label", label: "Warehouse Inventory" },
+                {},
+                { view: "icon", icon: "mdi mdi-help-circle-outline" },
+                {},
+              ],
+            },
+            
+            {
+              view: "toolbar",
+              css: "webix_dark",
+              paddingX: 40,
+              paddingY: 17,
+              elements: [
+                { view: "button", label: "Home",
+                  click: function () {
+                    window.location.href = "/product";
+                  },
+                },
+                { view: "button", label: "Transaction",
+                  click: function () {
+                    window.location.href = "/transaction";
+                  },
+                },
+                { view: "button", label: "Store",
+                  click: function () {
+                    window.location.href = "/store";
+                  },
+                },
+                { view: "button", label: "Supplier",
+                    click: function () {
+                      window.location.href = "/pt";
+                    },
+                },
+                {
+                  view: "button",
+                  label: "Karyawan",
+                  click: function () {
+                    window.location.href = "/karyawan";
+                  },
+                },
+                {},
+                {},
+                {view: "button", label: "Logout", width: 200,
+                  click: function () {
+                    webix.ajax().headers({ "Content-Type": "application/json" }).post("http://127.0.0.1:5000/api/logout", function (text, data) {
+                      console.log("Data berhasil masuk ke post");
+                      window.location.href = "/login";
+                    });
+                  },
+                },
+              ],
+            },
+            { view: "form",
+            id: "form",
+            css: "webix_dark",
+            elements: [
+                { view: "text", label: "ID Barang", name: "code_product", width: 700 },
+                { view: "text", label: "Transaksi", name: "transaksi", width: 700 },
+                { view: "text", label: "Jumlah", name: "stock", width: 700 },
+                { view: "text", label: "ID Store", name: "id_store", width: 700 },
+                { view: "text", label: "ID Supplier", name: "id_pt", width: 700 },
+                {
+                  cols:[
+                    {},
+                    {
+                      view: "button",
+                      label: "Add Transaction",
+                      click: function () {
+                        const form = $$("form");
+                        // if (!form.validate()) {
+                        //   webix.message({
+                        //     type: "error",
+                        //     text: "semua kolom wajib diisi",
+                        //   });
+                        //   return;
+                        // }
+                        const data = form.getValues();
+                        webix
+                          .ajax()
+                          .headers({ "Content-Type": "application/json" })
+                          .post("http://127.0.0.1:5000/api/transaction/input", 
+                          JSON.stringify(data), 
+                          function (text, data) {
+                            const newData = data.json();
+                            console.log("newData", newData);
+                            $$("transactionTable").add(newData);
+                            webix.message("transaksi berhasil ditambahkan");
+                            form.clear();
+                          });
+                      }
+                    },
+                    {
+                      view: "button",
+                      label: "Cancel",
+                      click: function () {
+                        $$("form").clear();
+                      },
+                    },
+                    {},
+                    {},
+                    {},
+                  ]
+                },
+                { view: "datatable",
+                  id: "transactionTable",
+                  select: "row",
+                  columns: [
+                    { id: "id_karyawan", header: "ID Karyawan", width: 200 },
+                    { id: "nama_karyawan", header: "Nama Karyawan", width: 200 },
+                    { id: "code_product", header: "ID Barang", width: 200 },
+                    { id: "name", header: "Nama Barang", width: 200 },
+                    { id: "transaksi", header: "Transaksi", width: 200 },
+                    { id: "stock", header: "Jumlah", width: 200 },
+                    { id: "tanggal", header: "Tanggal", width: 200 },
+                    { id: "id_store", header: "ID Store", width: 200 },
+                    { id: "name_store", header: "Name Store", width: 200 },
+                    { id: "id_pt", header: "ID Supplier", width: 200 },
+                    { id: "nama_pt", header: "Nama PT", width: 200 },
+                  ],
+                  url: "http://127.0.0.1:5000/api/transaction",
+                }
+            ]},
+            ]
+        });
+    </script>
+</body>
+</html>
