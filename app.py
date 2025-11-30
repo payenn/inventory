@@ -259,6 +259,11 @@ def addProduct():
     if "id" in data:
         del data["id"]
 
+  
+   # Check if product already exists
+    if master_product_collection.find_one({"code_product": data.get("code_product")}):
+        return jsonify({"message": "Product already exists"}), 409
+
     try:
         data["stock"] = int(data.get("stock", 0))
         data["price"] = float(data.get("price", 0))
