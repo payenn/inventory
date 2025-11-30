@@ -369,6 +369,10 @@ def addStore():
         del data["_id"]
     if "id" in data:
         del data["id"]
+
+    # Check if store already exists
+    if master_store_collection.find_one({"code_store": data.get("code_store")}):
+        return jsonify({"message": "Product already exists"}), 409
     
     try:
         data["number_phone"] = int(data.get("number_phone", 0))
@@ -469,6 +473,11 @@ def addPT():
         del data["_id"]
     if "id" in data:
         del data["id"]
+
+    # Check if product already exists
+    if master_pt_collection.find_one({"id_pt": data.get("id_pt")}):
+        return jsonify({"message": "Product already exists"}), 409
+    
     try:
         data["phone"] = int(data.get("phone", 0))
     except Exception as e:
@@ -566,6 +575,11 @@ def addKaryawan():
         del data["_id"]
     if "id" in data:
         del data["id"]
+
+    # Check if product already exists
+    if master_karyawan_collection.find_one({"id_karyawan": data.get("id_karyawan")}):
+        return jsonify({"message": "Product already exists"}), 409
+    
     try:
         data["phone"] = int(data.get("phone", 0))
     except Exception as e:
