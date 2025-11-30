@@ -77,7 +77,7 @@ def role_required(allowed_roles):
 ############################ REQUEST HTML ################################
 @app.route("/")
 def homePage():
-    return "Hello World"
+    return render_template("login.html")
 
 
 @app.route("/register")
