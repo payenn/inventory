@@ -64,7 +64,7 @@
                 {},
                 {view: "button", label: "Logout", width: 200,
                   click: function () {
-                    webix.ajax().headers({ "Content-Type": "application/json" }).post("http://127.0.0.1:5000/api/logout", function (text, data) {
+                    webix.ajax().headers({ "Content-Type": "application/json" }).post("/api/logout", function (text, data) {
                       console.log("Data berhasil masuk ke post");
                       window.location.href = "/login";
                     });
@@ -100,7 +100,7 @@
                         webix
                           .ajax()
                           .headers({ "Content-Type": "application/json" })
-                          .post("http://127.0.0.1:5000/api/transaction/input", 
+                          .post("/api/transaction/input", 
                           JSON.stringify(data), 
                           function (text, data) {
                             const newData = data.json();
@@ -139,7 +139,7 @@
                     { id: "id_pt", header: "ID Supplier", width: 200 },
                     { id: "nama_pt", header: "Nama PT", width: 200 },
                   ],
-                  url: "http://127.0.0.1:5000/api/transaction",
+                  url: "/api/transaction",
                 }
             ]},
             ]

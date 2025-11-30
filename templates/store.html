@@ -83,7 +83,7 @@
                 {},
                 {view: "button", label: "Logout", width: 200,
                   click: function () {
-                    webix.ajax().headers({ "Content-Type": "application/json" }).post("http://127.0.0.1:5000/api/logout", function (text, data) {
+                    webix.ajax().headers({ "Content-Type": "application/json" }).post("/api/logout", function (text, data) {
                       console.log("Data berhasil masuk ke post");
                       window.location.href = "/login";
                     });
@@ -123,7 +123,7 @@
                             .ajax()
                             .headers({ "Content-Type": "application/json" })
                             .post(
-                                "http://127.0.0.1:5000/api/store/input",
+                                "/api/store/input",
                                 JSON.stringify(data),
                                 function (text, data) {
                                 const newData = data.json();
@@ -162,7 +162,7 @@
                             .ajax()
                             .headers({ "Content-Type": "application/json" })
                             .put(
-                                "http://127.0.0.1:5000/api/store/" + data._id,
+                                "/api/store/" + data._id,
                                 JSON.stringify(updateData),
                                 function (text, response) {
                                 const responseData = response.json();
@@ -178,7 +178,7 @@
                                     } else {
                                     // If no selection, reload the entire table
                                     table.load(
-                                        "http://127.0.0.1:5000/api/store"
+                                        "/api/store"
                                     );
                                     }
                                     webix.message("Store berhasil diubah!");
@@ -219,7 +219,7 @@
                         "<button class='del_btn webix_button webix_secondary'>Delete</button>",
                     },
                     ],
-                    url: "http://127.0.0.1:5000/api/store",
+                    url: "/api/store",
                     onClick: {
                         del_btn: function (e, id) {
                             const item = this.getItem(id);
@@ -228,7 +228,7 @@
                             webix
                                 .ajax()
                                 .headers({ "Content-Type": "application/json" })
-                                .del("http://127.0.0.1:5000/api/store/" + _id)
+                                .del("/api/store/" + _id)
                                 .then(() => {
                                 webix.message("Store berhasil dihapus");
                                 this.remove(id);

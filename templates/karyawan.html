@@ -83,7 +83,7 @@
                 {},
                 {view: "button", label: "Logout", width: 200,
                   click: function () {
-                    webix.ajax().headers({ "Content-Type": "application/json" }).post("http://127.0.0.1:5000/api/logout", function (text, data) {
+                    webix.ajax().headers({ "Content-Type": "application/json" }).post("/api/logout", function (text, data) {
                       console.log("Data berhasil masuk ke post");
                       window.location.href = "/login";
                     });
@@ -122,7 +122,7 @@
                                   .ajax()
                                   .headers({ "Content-Type": "application/json" })
                                   .post(
-                                      "http://127.0.0.1:5000/api/karyawan/input",
+                                      "/api/karyawan/input",
                                       JSON.stringify(data),
                                       function (text, data) {
                                       const newData = data.json();
@@ -161,7 +161,7 @@
                                   .ajax()
                                   .headers({ "Content-Type": "application/json" })
                                   .put(
-                                      "http://127.0.0.1:5000/api/karyawan/" + data._id,
+                                      "/api/karyawan/" + data._id,
                                       JSON.stringify(updateData),
                                       function (text, response) {
                                       const responseData = response.json();
@@ -177,7 +177,7 @@
                                           } else {
                                           // If no selection, reload the entire table
                                           table.load(
-                                              "http://127.0.0.1:5000/api/karyawan"
+                                              "/api/karyawan"
                                           );
                                           }
                                           webix.message("Karyawan berhasil diubah!");
@@ -217,7 +217,7 @@
                     },
                     
                 ],
-                url: "http://127.0.0.1:5000/api/karyawan",
+                url: "/api/karyawan",
                 onClick: {
                   del_btn: function (e, id) {
                   const item = this.getItem(id);
@@ -226,7 +226,7 @@
                   webix
                     .ajax()
                     .headers({ "Content-Type": "application/json" })
-                    .del("http://127.0.0.1:5000/api/karyawan/" + _id)
+                    .del("/api/karyawan/" + _id)
                     .then(() => {
                       webix.message("Karyawan berhasil dihapus");
                       this.remove(id);
