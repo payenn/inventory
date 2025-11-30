@@ -137,7 +137,7 @@ def login():
             # Token is valid, use existing session
             session_valid = True
             resp = make_response(
-                jsonify({"message": "Login successful", "redirect": "/product"})
+                jsonify({"message": "Login successful","redirect": "/product"})
             )
             resp.set_cookie("token", token, max_age=3600)  # berlaku 1 jam
             return resp

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Login</title>
     <link
       rel="stylesheet"
       href="//cdn.webix.com/edge/webix.css"
@@ -94,11 +94,11 @@
                           }),
                           function (text, data) {
                             console.log("Data berhasil masuk ke post");
-                            location.reload();
+                            // location.reload();
+                            console.log("Login berhasil");
+                            window.location.href = "/product";
                           }
                         );
-
-                      // Refresh the page after successful login API call
                     },
                   },
                   {
