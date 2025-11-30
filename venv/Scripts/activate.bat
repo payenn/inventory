@@ -8,7 +8,7 @@ if defined _OLD_CODEPAGE (
     "%SystemRoot%\System32\chcp.com" 65001 > nul
 )
 
-set VIRTUAL_ENV=C:\Users\rexcy\OneDrive\Documents\Kuliah S1 Teknik Informatika_Rexcy\Tahun_Ketiga\Rekap Semester 5 (Ganjil)\Kapita Selekta-Alfamart\kapita-selekta-p5\venv
+set VIRTUAL_ENV=C:\Users\calis\kapitatr\672023172\venv
 
 if not defined PROMPT set PROMPT=$P$G
 
