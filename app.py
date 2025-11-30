@@ -474,7 +474,7 @@ def addPT():
     if "id" in data:
         del data["id"]
 
-    # Check if product already exists
+    # Check if pt already exists
     if master_pt_collection.find_one({"id_pt": data.get("id_pt")}):
         return jsonify({"message": "Product already exists"}), 409
     
@@ -576,7 +576,7 @@ def addKaryawan():
     if "id" in data:
         del data["id"]
 
-    # Check if product already exists
+    # Check if karyawan already exists
     if master_karyawan_collection.find_one({"id_karyawan": data.get("id_karyawan")}):
         return jsonify({"message": "Product already exists"}), 409
     
