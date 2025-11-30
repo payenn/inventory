@@ -75,9 +75,9 @@ def role_required(allowed_roles):
     return decorator
 
 ############################ REQUEST HTML ################################
-# @app.route("/")
-# def homePage():
-#     return "Hello World"
+@app.route("/")
+def homePage():
+    return "Hello World"
 
 
 @app.route("/register")
@@ -111,7 +111,7 @@ def karyawanPage():
     return render_template("karyawan.html")
 
 ############################ REQUEST API ################################
-@app.route("/api/login", methods=["POST"])
+@app.route("/api/login", methods=["GET","POST"])
 def login():
     data = request.get_json()
     username = data.get("username")
