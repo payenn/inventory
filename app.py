@@ -218,7 +218,11 @@ def register():
     # Check if username already exists
     if users_collection.find_one({"username": username}):
         return jsonify({"message": "Username already exists"}), 409
-
+    
+    # Check if username already exists
+    if users_collection.find_one({"id_karyawan": id_karyawan}):
+        return jsonify({"message": "Username already exists"}), 409
+    
     # Check if id_karyawan exist in master_karyawan_collection
     if not master_karyawan_collection.find_one({"id_karyawan": id_karyawan}):
         return jsonify({"message": "ID Karyawan not found"}), 404

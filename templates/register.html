@@ -32,6 +32,7 @@
                     name: "username",
                     width: 400,
                     padding: { top: 100 },
+                    invalidMessage: "Username wajib diisi",
                   },
                   {
                     id: "id_karyawan",
@@ -40,6 +41,7 @@
                     name: "id_karyawan",
                     width: 400,
                     padding: { top: 100 },
+                    invalidMessage: "ID Karyawan wajib diisi",
                   },
                   {
                     id: "password",
@@ -48,6 +50,7 @@
                     name: "password",
                     type: "password",
                     width: 400,
+                    invalidMessage: "Password harus diisi",
                   },
                   {
                     id: "role",
@@ -61,6 +64,7 @@
                       { id: 1, value: "admin" },
                       { id: 2, value: "user" },
                     ],
+                    invalidMessage: "Role waiib dipilih",
                   },
                   {
                     view: "button",
@@ -72,10 +76,12 @@
                       const username = $$("username").getValue();
                       const password = $$("password").getValue();
                       const role = $$("role").getValue();
+
                       console.log("ID Karyawan:", id_karyawan);
                       console.log("Username:", username);
                       console.log("Password:", password);
                       console.log("Role:", role);
+                      
 
                       webix
                         .ajax()
@@ -83,6 +89,7 @@
                         .post(
                           "/api/auth/register",
                           JSON.stringify({
+
                             id_karyawan: id_karyawan,
                             username: username,
                             password: password,
@@ -96,6 +103,7 @@
                               type: "success",
                             });
                           },
+
                         );
 
                       // Refresh the page after successful login API call
@@ -111,6 +119,14 @@
                     },
                   },
                 ],
+                   rules: {
+                    id_karyawan: webix.rules.isNotEmpty,
+                    username: webix.rules.isNotEmpty,
+                    role: webix.rules.isNotEmpty,
+                    password: function (value) {
+                      return value && value.length >= 4;
+                    },
+                  },
               },
               {},
             ],
